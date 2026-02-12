@@ -12,6 +12,10 @@ import (
 	"smart-pc-mqtt-auth/internal/lib/logger/sl"
 )
 
+type Request struct {
+	Username string `json:"username"`
+}
+
 type UserInfo struct {
 	Sub      string `json:"sub"`
 	Scope    string `json:"scope"`
@@ -64,6 +68,22 @@ func New(log *slog.Logger, rules []config.ACLRule) http.HandlerFunc {
 
 		if !userInfo.Active {
 			log.Warn("token is not active")
+			render.JSON(w, r, responseDeny())
+			return
+		}
+
+		var req Request
+		if err := render.DecodeJSON(r.Body, &req); err != nil {
+			log.Error("failed to decode request body", sl.Err(err))
+			render.JSON(w, r, responseDeny())
+			return
+		}
+
+		if req.Username != userInfo.Sub {
+			log.Warn(
+				"request username does not match the username from userinfo",
+				slog.String("requestUsername", req.Username),
+			)
 			render.JSON(w, r, responseDeny())
 			return
 		}
