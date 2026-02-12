@@ -15,7 +15,7 @@ import (
 )
 
 type Config struct {
-	Env        string     `yaml:"env"         validate:"required,oneof=dev local production" env-default:"local"`
+	Env        string     `yaml:"env"         validate:"required,oneof=dev debug production" env-default:"local"`
 	ACL        []ACLRule  `yaml:"acl"         validate:"dive"`
 	HTTPServer HTTPServer `yaml:"http_server"`
 }
@@ -40,7 +40,7 @@ type ACLRule struct {
 	Listener   string `yaml:"listener,omitempty"    json:"listener,omitempty"    validate:"omitempty"`
 	ListenerRE string `yaml:"listener_re,omitempty" json:"listener_re,omitempty" validate:"omitempty,valid_regexp"`
 
-	RequiredScopes []string `yaml:"required_scopes,omitempty" json:"required_scopes,omitempty" validate:"omitempty"`
+	RequiredScopes []string `yaml:"required_scopes,omitempty" json:"-" validate:"omitempty"`
 }
 
 func MustLoad() *Config {
