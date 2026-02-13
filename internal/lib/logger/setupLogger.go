@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"log/slog"
 	"os"
-
 	"smart-pc-mqtt-auth/internal/lib/logger/handlers/slogpretty"
 )
 

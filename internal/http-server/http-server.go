@@ -6,12 +6,13 @@ import (
 	"fmt"
 	"log/slog"
 	"net/http"
+	"smart-pc-mqtt-auth/internal/config"
+	"smart-pc-mqtt-auth/internal/http-server/handlers/auth"
+
+	mwLogger "smart-pc-mqtt-auth/internal/http-server/middlewares/logger"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
-	"smart-pc-mqtt-auth/internal/config"
-	"smart-pc-mqtt-auth/internal/http-server/handlers/auth"
-	mwLogger "smart-pc-mqtt-auth/internal/http-server/middlewares/logger"
 )
 
 type Server struct {

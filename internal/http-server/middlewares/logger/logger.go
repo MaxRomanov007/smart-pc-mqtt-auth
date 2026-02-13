@@ -3,10 +3,10 @@ package logger
 import (
 	"log/slog"
 	"net/http"
+	"smart-pc-mqtt-auth/internal/lib/logger/sl"
 	"time"
 
 	"github.com/go-chi/chi/v5/middleware"
-	"smart-pc-mqtt-auth/internal/lib/logger/sl"
 )
 
 func New(log *slog.Logger) func(next http.Handler) http.Handler {

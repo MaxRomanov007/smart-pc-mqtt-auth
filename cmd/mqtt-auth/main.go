@@ -7,12 +7,12 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
-	"syscall"
-
 	"smart-pc-mqtt-auth/internal/config"
-	httpServer "smart-pc-mqtt-auth/internal/http-server"
 	"smart-pc-mqtt-auth/internal/lib/logger"
 	"smart-pc-mqtt-auth/internal/lib/logger/sl"
+	"syscall"
+
+	httpServer "smart-pc-mqtt-auth/internal/http-server"
 )
 
 func main() {

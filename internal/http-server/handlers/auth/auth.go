@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"log/slog"
 	"net/http"
+	"smart-pc-mqtt-auth/internal/config"
+	"smart-pc-mqtt-auth/internal/lib/logger/sl"
 	"strings"
 
 	"github.com/go-chi/render"
-	"smart-pc-mqtt-auth/internal/config"
-	"smart-pc-mqtt-auth/internal/lib/logger/sl"
 )
 
 type Request struct {

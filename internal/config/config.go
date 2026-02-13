@@ -6,16 +6,16 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"smart-pc-mqtt-auth/internal/lib/validator/validations"
 	"strings"
 	"time"
 
 	"github.com/go-playground/validator/v10"
 	"github.com/ilyakaznacheev/cleanenv"
-	"smart-pc-mqtt-auth/internal/lib/validator/validations"
 )
 
 type Config struct {
-	Env        string     `yaml:"env"         validate:"required,oneof=dev debug production" env-default:"local"`
+	Env        string     `yaml:"env"         validate:"required,oneof=dev debug production" env-default:"production"`
 	ACL        []ACLRule  `yaml:"acl"         validate:"dive"`
 	HTTPServer HTTPServer `yaml:"http_server"`
 }
