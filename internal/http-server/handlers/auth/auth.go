@@ -21,12 +21,12 @@ type UserInfo struct {
 	Scope    string `json:"scope"`
 	ClientID string `json:"client_id"`
 	Active   bool   `json:"active"`
-	Exp      int    `json:"exp"`
+	Exp      int64  `json:"exp"`
 }
 
 type Response struct {
 	Result   string           `json:"result"`
-	ExpireAt int              `json:"expire_at,omitempty"`
+	ExpireAt int64            `json:"expire_at,omitempty"`
 	ACL      []config.ACLRule `json:"acl,omitempty"`
 }
 
